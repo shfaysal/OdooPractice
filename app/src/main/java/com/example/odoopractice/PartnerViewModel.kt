@@ -5,9 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 
-class PartnerViewModel : ViewModel() {
+class PartnerViewModel(
+    odooApi: OdooApi,
+    private val service: OdooService
+) : ViewModel() {
 
-    private val service = OdooService()
+//    private val service = OdooService(odooApi)
 
     var partners = mutableStateOf<List<Partner>>(emptyList())
         private set

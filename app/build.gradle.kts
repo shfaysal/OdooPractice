@@ -62,4 +62,10 @@ dependencies {
 
     // ViewModel for Compose
     implementation(libs.lifecycle.viewmodel.compose)
+
+    //test dependencies
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.mockito.kotlin)
+
 }

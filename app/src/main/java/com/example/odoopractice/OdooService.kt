@@ -4,7 +4,9 @@ import androidx.compose.ui.text.Paragraph
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 
-class OdooService {
+class OdooService (
+    private val api: OdooApi
+) {
 
     companion object{
         private val DB = "logeaci"
@@ -32,7 +34,7 @@ class OdooService {
             addProperty("id",1)
         }
 
-        val response = RetrofitClient.api.call(body)
+        val response = api.call(body)
 
         if (response.has("error")){
             throw Exception(response["error"].toString())
@@ -86,7 +88,7 @@ class OdooService {
             addProperty("id",1)
         }
 
-        val response = RetrofitClient.api.call(body)
+        val response = api.call(body)
 
         if (response.has("error")) {
             throw Exception(response["error"].toString())
